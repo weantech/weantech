@@ -1,0 +1,18 @@
+/* WeanTech color tokens. Dark-first. First pass — local preview only. */
+:root {
+  --void: #07090f;
+  --navy: #121a28;
+  --ink: #1a2436;
+  --line: #2a3a52;
+  --mist: #8b97a8;
+  --ivory: #e8edf4;
+  --signal: #c9a35a;
+
+  /* Light-theme companions (not for body text in gold) */
+  --parchment: #f4f1ea;
+  --mist-dark: #5c6778;
+
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
