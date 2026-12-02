@@ -1,45 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WeanTech | A new direction</title>
-<meta name="description" content="WeanTech is being rethought. The site will return when there’s something ready to share.">
-<meta name="theme-color" content="#0a0e17">
-<link rel="canonical" href="https://weantech.com/">
-<meta property="og:title" content="WeanTech | A new direction">
-<meta property="og:description" content="Taking time to build something useful.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://weantech.com/">
-<meta name="twitter:card" content="summary">
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0a0e17;color:#f3f0e9}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 85% 15%,#c8a96e0d,transparent 55%),#0a0e17}
-header,footer{padding:32px clamp(24px,7vw,112px)}
-.brand{font-size:24px;font-weight:650;letter-spacing:-1px}.brand span{color:#c8a96e;font-weight:400}
-main{flex:1;display:flex;align-items:center;padding:64px clamp(24px,7vw,112px) 96px}
-.content{max-width:850px}
-.eyebrow{display:flex;align-items:center;gap:12px;color:#c8a96e;font-size:12px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin:0 0 28px}
-.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
-h1{font-size:clamp(42px,7vw,84px);line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:0 0 30px;max-width:800px}
-h1 span{color:#c8a96e}
-.description{max-width:520px;font-size:clamp(17px,2vw,20px);line-height:1.75;color:#aeb5c3;margin:0 0 42px}
-a{color:#f3f0e9;text-decoration:none;border-bottom:1px solid #c8a96e80;padding-bottom:5px}
-a:hover{color:#c8a96e;border-color:#c8a96e}a:focus-visible{outline:2px solid #c8a96e;outline-offset:8px}
-.personal{font-size:15px;color:#aeb5c3;line-height:2.2}.personal a{margin-left:6px;white-space:nowrap}
-footer{border-top:1px solid #ffffff12;color:#858d9d;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:480px){header,footer{padding-top:24px;padding-bottom:24px}main{padding-top:48px;padding-bottom:64px}.personal a{display:table;margin-left:0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeanTech</title>
+  <meta name="description" content="Ground segment security. Coming into view.">
+  <meta name="theme-color" content="#07090F">
+  <link rel="canonical" href="https://weantech.com/">
+  <meta property="og:title" content="WeanTech">
+  <meta property="og:description" content="Ground segment security. Coming into view.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://weantech.com/">
+  <meta property="og:image" content="https://weantech.com/assets/orbit/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WeanTech">
+  <meta name="twitter:description" content="Ground segment security. Coming into view.">
+  <meta name="twitter:image" content="https://weantech.com/assets/orbit/og-image.png">
+  <link rel="stylesheet" href="/assets/orbit/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg">
 </head>
 <body>
-<header><div class="brand" aria-label="WeanTech">wean<span>tech</span></div></header>
-<main><div class="content">
-<p class="eyebrow">A new direction</p>
-<h1>Taking time to build <span>something useful.</span></h1>
-<p class="description">WeanTech is being rethought. The site will return when there’s something ready to share.</p>
-<p class="personal">Looking for Douglas? <a href="https://douglasweant.com/">Visit douglasweant.com <span aria-hidden="true">↗</span></a></p>
-</div></main>
-<footer><span>© 2026 WeanTech LLC</span><span>weantech.com</span></footer>
+  <div class="stage">
+    <header class="brand">
+      <a href="https://weantech.com/" aria-label="WeanTech">
+        <img src="/assets/orbit/brand/logo-lockup-dark.svg" width="200" height="50" alt="WeanTech">
+      </a>
+      <p class="line">Ground segment security. Coming into view.</p>
+    </header>
+
+    <svg class="scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small satellite on an orbit around a dark planet, with a ground station on the surface.">
+      <defs>
+        <radialGradient id="planetFill" cx="36%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#243044"/>
+          <stop offset="38%" stop-color="#151d2c"/>
+          <stop offset="72%" stop-color="#0c121c"/>
+          <stop offset="100%" stop-color="#07090f"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Back of the orbit, drawn under the planet -->
+      <path id="orbitBack" class="orbit-back"/>
+
+      <!-- Planet -->
+      <g class="planet">
+        <circle id="planetAtmosphere" class="planet-atmosphere" cx="720" cy="440" r="247"/>
+        <circle id="planetDisk" cx="720" cy="440" r="240" fill="url(#planetFill)"/>
+        <path id="planetLimb" class="planet-limb"/>
+      </g>
+
+      <g id="station" class="station">
+        <!-- Filled in JS so the dish can face the pass -->
+      </g>
+
+      <path id="orbitFront" class="orbit-front"/>
+
+      <path id="link" class="link"/>
+
+      <g id="pulses"></g>
+
+      <g id="sat" class="sat">
+        <rect class="sat-body" x="-13" y="-3.6" width="9.5" height="7.2"/>
+        <rect class="sat-body" x="-4" y="-5.4" width="8" height="10.8" rx="1"/>
+        <rect class="sat-body" x="3.5" y="-3.6" width="9.5" height="7.2"/>
+      </g>
+    </svg>
+
+    <footer class="site-footer">
+      <a href="mailto:douglas@weantech.com">douglas@weantech.com</a>
+      <span>© 2026 WeanTech LLC</span>
+    </footer>
+  </div>
+  <script src="/assets/orbit/scene.js"></script>
 </body>
 </html>
