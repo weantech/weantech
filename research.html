@@ -4,13 +4,13 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Research | WeanTech LLC</title>
-<meta name="description" content="Evidence-led research into resilient communications, cyber-physical security, human-controlled decision support, and autonomous systems under adversarial conditions."/>
+<meta name="description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <meta name="theme-color" content="#0a0e17"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg"/>
 <link rel="apple-touch-icon" href="/assets/orbit/apple-touch-icon.png"/>
 <meta property="og:title" content="Research | WeanTech LLC"/>
-<meta property="og:description" content="Evidence-led research into resilient communications, cyber-physical security, human-controlled decision support, and autonomous systems under adversarial conditions."/>
+<meta property="og:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://weantech.com/research"/>
 <meta property="og:site_name" content="WeanTech"/>
@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://weantech.com/assets/orbit/og-image.png"/>
 <meta name="twitter:image:alt" content="WeanTech: a satellite on orbit above a ground station."/>
 <meta name="twitter:title" content="Research | WeanTech LLC"/>
-<meta name="twitter:description" content="Evidence-led research into resilient communications, cyber-physical security, human-controlled decision support, and autonomous systems under adversarial conditions."/>
+<meta name="twitter:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <link rel="canonical" href="https://weantech.com/research"/>
 <link rel="stylesheet" href="styles.css"/>
   <script type="application/ld+json">
@@ -96,105 +96,28 @@
 <main class="page-wrap">
   <div class="page-head">
     <p class="eyebrow">WeanTech LLC · Research</p>
-    <h1>Research for the conditions <em>we hope never arrive.</em></h1>
-    <p class="lede">WeanTech investigates how communication, operations, and human judgment can remain useful when conventional infrastructure is unavailable, compromised, or cannot be trusted. We publish the question, the prototype boundaries, and the evidence as the work progresses.</p>
+    <h1>Which ground-segment bug <em>do you patch first?</em></h1>
+    <p class="lede">WeanTech’s research starts with one question for small-satellite operators: of the known vulnerabilities in your ground-segment software, which should you fix first? The work is early and published as it goes.</p>
   </div>
 
   <div class="block">
     <div class="block-meta">
       <div class="block-number">01</div>
-      <p class="block-kicker">Prototype · Phase I<br/><br/>Rapidly deployable<br/>communications</p>
+      <p class="block-kicker">Prototype · early<br/><br/>Vulnerability<br/>prioritization</p>
     </div>
     <div class="block-body">
-      <h2>Project MESH</h2>
-      <p>Can minimally trained responders establish a secure, local communications network for a small incident area in 15 minutes or less — without commercial Internet or cellular service — and keep it useful as nodes join, move, or fail? Project MESH is a research demonstrator designed to test that question.</p>
-      <div class="tag-row"><span class="tag hot">Active prototype</span><span class="tag">Phase I</span></div>
-      <div class="checklist">
-        <p class="checklist-label">Phase I Scope</p>
-        <ul>
-          <li>Six to ten battery-powered portable nodes using lawful, mature components</li>
-          <li>Local messaging, status sharing, and basic location where available</li>
-          <li>Device identity, encryption, role-based access, and route recovery</li>
-          <li>A local interface that remains useful without cloud dependency</li>
-        </ul>
-      </div>
-      <div class="note"><p><strong>Research boundary:</strong> Project MESH is a prototype, not a certified public-safety system. Phase I does not connect to 911 or public-safety radio networks, operate in licensed spectrum without authorization, or make autonomous life-safety decisions.</p></div>
+      <h2>kevbrief-space</h2>
+      <p>See the <a href="/writing/kevbrief-space">write-up on kevbrief-space</a>, a prototype, for the current work.</p>
+      <div class="tag-row"><span class="tag hot">Prototype</span></div>
     </div>
   </div>
 
-  <div class="block">
-    <div class="block-meta">
-      <div class="block-number">02</div>
-      <p class="block-kicker">Research theme<br/><br/>Continuity under<br/>disruption</p>
-    </div>
-    <div class="block-body">
-      <h2>Resilient Operations</h2>
-      <p>How much useful operational capability can an organization retain when cloud services, identity systems, connectivity, or a critical vendor are unavailable? This theme studies practical dependencies and the degraded-mode workflows that can reduce their impact.</p>
-      <div class="checklist">
-        <p class="checklist-label">Questions We Are Exploring</p>
-        <ul>
-          <li>Which dependencies create the largest operational failure cascades?</li>
-          <li>Which communications and decision workflows can work locally?</li>
-          <li>How should cyber and physical recovery priorities be coordinated?</li>
-          <li>What evidence is needed before a continuity claim can be trusted?</li>
-        </ul>
-      </div>
-      <div class="note"><p>This theme informs field assessments and prototype design. It is not currently a commercial product.</p></div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="block-meta">
-      <div class="block-number">03</div>
-      <p class="block-kicker">Research theme<br/><br/>Human-controlled<br/>decision support</p>
-    </div>
-    <div class="block-body">
-      <h2>Human-Controlled Decision Support</h2>
-      <p>AI can help organize information in a rapidly evolving incident, but it should not replace judgment. This theme examines how decision support can remain auditable, bounded, and useful under uncertainty — especially when communications are constrained or adversarial conditions are present.</p>
-      <div class="checklist">
-        <p class="checklist-label">Operating Standard</p>
-        <ul>
-          <li>A non-AI fallback must preserve the core mission</li>
-          <li>Human authority and override boundaries must be explicit</li>
-          <li>Inputs, outputs, and material override events should be recorded</li>
-          <li>Failure, misuse, and data-handling risks must be tested before reliance</li>
-        </ul>
-      </div>
-      <div class="note"><p>Responsible AI is a working standard, not a marketing label. Read our <a href="/opaque-clarity">research principles</a>.</p></div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="block-meta">
-      <div class="block-number">04</div>
-      <p class="block-kicker">Emerging research<br/><br/>Adversarial<br/>autonomous systems</p>
-    </div>
-    <div class="block-body">
-      <h2>Project ARENA</h2>
-      <p>How should autonomous AI agents be evaluated when the environment is dynamic, partially observable, and actively responds to their behavior? Project ARENA is a research framework for studying situational awareness, long-horizon planning, tool use, adaptation, and recovery under adversarial conditions.</p>
-      <div class="tag-row"><span class="tag">Emerging</span></div>
-      <div class="checklist">
-        <p class="checklist-label">Initial Research Questions</p>
-        <ul>
-          <li>Can an agent maintain a coherent objective across long sequences of actions?</li>
-          <li>Does an agent recognize when an adversary has adapted to its behavior?</li>
-          <li>Which combinations of perception, memory, planning, and tool use improve adaptation?</li>
-          <li>Can performance be measured reproducibly rather than inferred from demonstrations?</li>
-        </ul>
-      </div>
-      <div class="note"><p><strong>Research boundary:</strong> Project ARENA is an emerging research concept, not a deployed autonomous cybersecurity capability. Initial experiments use controlled environments before any defensive cybersecurity application is considered.</p></div>
-    </div>
-  </div>
-
-  <div class="btn-row" style="margin-bottom:1.4rem">
-    <a class="btn" href="/capabilities">Explore Field Work →</a>
-  </div>
 </main>
 <footer class="site-footer">
   <span>© 2026 WeanTech LLC</span>
   <div class="footer-links">
     <a href="/opaque-clarity">Principles</a>
-    <a href="mailto:contact@weantech.com">Contact</a>
+    <a href="mailto:douglas@weantech.com">Contact</a>
   </div>
 </footer>
 <script src="site.js"></script>
