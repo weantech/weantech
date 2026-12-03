@@ -164,9 +164,9 @@ html, body {
 }
 .orbit-front {
   fill: none;
-  stroke: #3d5373;
-  stroke-width: 1.15;
-  opacity: 0.9;
+  stroke: #4a6385;
+  stroke-width: 1.25;
+  opacity: 0.95;
 }
 
 .planet-atmosphere {
@@ -184,20 +184,14 @@ html, body {
 }
 .planet-grid {
   fill: none;
-  stroke: #4a5f7a;
-  stroke-width: 0.85;
-  opacity: 0.55;
+  stroke: var(--ivory);
+  stroke-width: 0.7;
+  opacity: 0.16;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .station-body { fill: var(--signal); }
-.station-dish {
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-}
 
 .sat-body { fill: var(--signal); }
 .sat.is-behind { opacity: 0.38; }
