@@ -107,14 +107,12 @@
     </div>
     <div class="block-body">
       <h2>kevbrief-space</h2>
-      <p>kevbrief-space starts from an inventory of ground-segment software, matches it against public advisories, and ranks the results. CISA Known Exploited Vulnerabilities (KEV) sort first. Everything else is ordered by a score: EPSS, plus weight when the affected component is on the command path or internet-facing, plus a severity boost (CVSS of 9 or higher, unauthenticated, or remote code execution) only when one of those flags is set. Those flags are set by the operator in the inventory file. The tool does not infer them.</p>
+      <p>kevbrief-space is an open-source prototype that prioritizes vulnerabilities by evidence of real-world exploitation. See the <a href="/writing/kevbrief-space">write-up</a> for details.</p>
       <div class="tag-row"><span class="tag hot">Prototype</span><span class="tag">Open source</span><span class="tag">Not hosted</span></div>
       <div class="checklist">
         <p class="checklist-label">How it works today</p>
         <ul>
           <li>Reads an inventory of software names and versions (YAML or CSV)</li>
-          <li>Matches against OSV and GitHub advisories; NVD CPE search runs only when those sources succeed and return nothing, and only when the component has a CPE</li>
-          <li>Ranks KEV first, then by a score of EPSS plus command-path and internet-facing flags, with a severity boost only when a flag is set</li>
           <li>Tags results with a first SPARTA mapping and produces a short brief</li>
         </ul>
       </div>
@@ -149,7 +147,7 @@
     </div>
     <div class="block-body">
       <h2>Evidence beyond severity scores.</h2>
-      <p>CVSS rates a bug in the abstract and EPSS estimates likelihood of exploitation. Neither knows what a component does in a ground segment. We are exploring how KEV, EPSS, and component role fit together, and where that ranking is wrong.</p>
+      <p>A severity score rates a bug in the abstract. It does not know what a component does in a ground segment. We are exploring how evidence of exploitation and component role fit together, and where that ranking is wrong.</p>
       <div class="checklist">
         <p class="checklist-label">Questions we are exploring</p>
         <ul>
