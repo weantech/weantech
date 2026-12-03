@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | WeanTech</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="That page is not on weantech.com.">
+  <meta name="theme-color" content="#07090F">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/orbit/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/orbit/styles.css">
+  <style>
+    html, body { overflow: auto; height: auto; }
+    .missing {
+      position: relative;
+      z-index: 2;
+      max-width: 28em;
+      margin: 30vh auto 0;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+    .missing h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+    }
+    .missing p {
+      margin: 14px 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--mist);
+    }
+    .missing a {
+      color: var(--mist);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
+      padding-bottom: 1px;
+    }
+    .missing a:hover { color: var(--signal); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="brand">
+      <a href="https://weantech.com/" aria-label="WeanTech">
+        <img src="/assets/orbit/brand/logo-lockup-dark.svg" width="200" height="50" alt="WeanTech">
+      </a>
+    </header>
+    <main class="missing">
+      <h1>Page not found.</h1>
+      <p>That address is not on this site. Go to the <a href="/">WeanTech homepage</a>.</p>
+    </main>
+    <footer class="site-footer">
+      <a href="mailto:douglas@weantech.com">douglas@weantech.com</a>
+      <span>© 2026 WeanTech LLC</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -4,22 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your patch list does not know which box sends the command | WeanTech</title>
-  <meta name="description" content="That list does not know what you run.">
+  <meta name="description" content="kevbrief-space ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.">
+  <meta name="author" content="Douglas Weant">
   <meta name="theme-color" content="#07090F">
   <link rel="canonical" href="https://weantech.com/writing/kevbrief-space">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/orbit/apple-touch-icon.png">
+  <meta property="og:site_name" content="WeanTech">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Your patch list does not know which box sends the command | WeanTech">
-  <meta property="og:description" content="That list does not know what you run.">
+  <meta property="og:description" content="kevbrief-space ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://weantech.com/writing/kevbrief-space">
   <meta property="og:image" content="https://weantech.com/assets/orbit/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WeanTech: a satellite on orbit above a ground station.">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-03">
+  <meta property="article:author" content="Douglas Weant">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Your patch list does not know which box sends the command | WeanTech">
-  <meta name="twitter:description" content="That list does not know what you run.">
+  <meta name="twitter:description" content="kevbrief-space ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.">
   <meta name="twitter:image" content="https://weantech.com/assets/orbit/og-image.png">
+  <meta name="twitter:image:alt" content="WeanTech: a satellite on orbit above a ground station.">
+  <link rel="preload" href="/assets/orbit/fonts/SourceSerif4-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/orbit/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/writeups/kevbrief-space.css">
-  <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://weantech.com/#organization",
+        "name": "WeanTech LLC",
+        "url": "https://weantech.com/",
+        "email": "douglas@weantech.com",
+        "logo": "https://weantech.com/assets/orbit/brand/logo-lockup-dark.svg",
+        "description": "WeanTech LLC is moving into satellite security, with a focus on ground-segment cybersecurity.",
+        "founder": { "@id": "https://weantech.com/#douglas-weant" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://weantech.com/#douglas-weant",
+        "name": "Douglas Weant",
+        "url": "https://douglasweant.com",
+        "email": "douglas@weantech.com",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://weantech.com/#organization" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Western Governors University"
+        },
+        "sameAs": [
+          "https://douglasweant.com",
+          "https://www.linkedin.com/in/douglas-weant"
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://weantech.com/writing/kevbrief-space#article",
+        "headline": "Your patch list does not know which box sends the command",
+        "description": "kevbrief-space ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-03",
+        "inLanguage": "en-US",
+        "author": { "@id": "https://weantech.com/#douglas-weant" },
+        "publisher": { "@id": "https://weantech.com/#organization" },
+        "image": "https://weantech.com/assets/orbit/og-image.png",
+        "mainEntityOfPage": "https://weantech.com/writing/kevbrief-space",
+        "url": "https://weantech.com/writing/kevbrief-space"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="page">
@@ -35,7 +95,7 @@
     <main>
       <article class="sheet">
         <h1>Your patch list does not know which box sends the command</h1>
-        <p class="byline">Douglas Weant, WeanTech LLC</p>
+        <p class="byline"><a href="https://douglasweant.com">Douglas Weant</a>, WeanTech LLC</p>
         <p class="dateline"><time datetime="2026-12-02">2 December 2026</time></p>
         <div class="rule" aria-hidden="true"></div>
         <div class="prose">
