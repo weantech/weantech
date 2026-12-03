@@ -11,7 +11,7 @@ The company homepage headline is "Ground segment security. Coming into view."
 - [Home](https://weantech.com/): Company homepage for WeanTech LLC.
 - [Your patch list does not know which box sends the command](https://weantech.com/writing/kevbrief-space): A 2 December 2026 write-up by Douglas Weant on kevbrief-space, a tool that ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.
 - [About](https://weantech.com/about): Who Douglas Weant is, why WeanTech is focused on the satellite ground segment, and what the company is.
-- [Research](https://weantech.com/research): kevbrief-space (early prototype, not hosted) and the SPARTA mapping and prioritization research direction.
+- [Research](https://weantech.com/research): A short pointer to the kevbrief-space write-up (prototype).
 - [Field Work](https://weantech.com/capabilities): Douglas Weant's background (Navy, Air Force Reserve, food R&D); no satellite client work yet.
 - [Principles](https://weantech.com/opaque-clarity): Working principles for space security work: known versus assumed, evidence-based prioritization, no overclaiming.
 

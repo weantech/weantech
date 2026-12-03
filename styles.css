@@ -180,6 +180,8 @@ a{color:inherit; text-decoration:none}
 .block-body p{color:var(--t2); font-size:.97rem; line-height:1.8; max-width:62ch}
 .block-body p+p{margin-top:.8rem}
 .block-body p strong{color:var(--t1); font-weight:600}
+.block-body p a{color:var(--acc); text-decoration:underline; text-underline-offset:3px}
+.block-body p a:hover{color:var(--t1)}
 
 /* ─── LISTS ─── */
 .checklist{margin-top:1.4rem; border:1px solid var(--border); border-radius:8px; background:rgba(255,255,255,.015); overflow:hidden}
