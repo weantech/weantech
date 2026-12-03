@@ -1,6 +1,9 @@
 /assets/*
   Cache-Control: public, max-age=604800
 
+/assets/orbit/*
+  Cache-Control: public, max-age=300, must-revalidate
+
 /assets/orbit/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
