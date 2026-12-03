@@ -4,13 +4,13 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Research | WeanTech LLC</title>
-<meta name="description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks known-exploited vulnerabilities and maps them to SPARTA."/>
+<meta name="description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <meta name="theme-color" content="#0a0e17"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg"/>
 <link rel="apple-touch-icon" href="/assets/orbit/apple-touch-icon.png"/>
 <meta property="og:title" content="Research | WeanTech LLC"/>
-<meta property="og:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks known-exploited vulnerabilities and maps them to SPARTA."/>
+<meta property="og:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://weantech.com/research"/>
 <meta property="og:site_name" content="WeanTech"/>
@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://weantech.com/assets/orbit/og-image.png"/>
 <meta name="twitter:image:alt" content="WeanTech: a satellite on orbit above a ground station."/>
 <meta name="twitter:title" content="Research | WeanTech LLC"/>
-<meta name="twitter:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks known-exploited vulnerabilities and maps them to SPARTA."/>
+<meta name="twitter:description" content="WeanTech research on satellite ground-segment security: kevbrief-space, a prototype that ranks ground-segment software vulnerabilities and maps them to SPARTA."/>
 <link rel="canonical" href="https://weantech.com/research"/>
 <link rel="stylesheet" href="styles.css"/>
   <script type="application/ld+json">
@@ -107,14 +107,14 @@
     </div>
     <div class="block-body">
       <h2>kevbrief-space</h2>
-      <p>kevbrief-space starts from an inventory of ground-segment software, matches it against public advisories, and ranks the results. It ranks first by CISA Known Exploited Vulnerabilities (KEV) status, then EPSS, then CVSS, with extra weight when the affected component is on the command path or internet-facing. Those flags are set by the operator in the inventory file.</p>
+      <p>kevbrief-space starts from an inventory of ground-segment software, matches it against public advisories, and ranks the results. CISA Known Exploited Vulnerabilities (KEV) sort first. Everything else is ordered by a score: EPSS, plus weight when the affected component is on the command path or internet-facing, plus a severity boost (CVSS of 9 or higher, unauthenticated, or remote code execution) only when one of those flags is set. Those flags are set by the operator in the inventory file. The tool does not infer them.</p>
       <div class="tag-row"><span class="tag hot">Prototype</span><span class="tag">Open source</span><span class="tag">Not hosted</span></div>
       <div class="checklist">
         <p class="checklist-label">How it works today</p>
         <ul>
           <li>Reads an inventory of software names and versions (YAML or CSV)</li>
-          <li>Matches against OSV and GitHub advisories, with NVD CPE search as a fallback</li>
-          <li>Ranks by KEV, EPSS, and CVSS, plus command-path and internet-facing flags</li>
+          <li>Matches against OSV and GitHub advisories; NVD CPE search runs only when those sources succeed and return nothing, and only when the component has a CPE</li>
+          <li>Ranks KEV first, then by a score of EPSS plus command-path and internet-facing flags, with a severity boost only when a flag is set</li>
           <li>Tags results with a first SPARTA mapping and produces a short brief</li>
         </ul>
       </div>
