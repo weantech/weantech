@@ -1,0 +1,22 @@
+# WeanTech
+
+> WeanTech LLC is moving into satellite security, with a focus on ground-segment cybersecurity.
+
+WeanTech LLC is run by Douglas Weant. He served as a Navy Master-at-Arms and NCOIC of Combat Arms Training and Maintenance for an Air Force Reserve air wing, and he holds a B.S. and an M.S. in Cybersecurity and Information Assurance from Western Governors University (WGU). Contact: douglas@weantech.com.
+
+The company homepage headline is "Ground segment security. Coming into view."
+
+## Pages
+
+- [Home](https://weantech.com/): Company homepage for WeanTech LLC.
+- [Your patch list does not know which box sends the command](https://weantech.com/writing/kevbrief-space): A 2 December 2026 write-up by Douglas Weant on kevbrief-space, a tool that ranks ground-segment software vulnerabilities by whether the affected component can send spacecraft commands, not by generic severity alone.
+- [About](https://weantech.com/about): About WeanTech LLC and Douglas Weant.
+- [Research](https://weantech.com/research): WeanTech research pages.
+- [Field Work](https://weantech.com/capabilities): WeanTech field work pages.
+- [Principles](https://weantech.com/opaque-clarity): Research principles.
+
+## Elsewhere
+
+- [kevbrief-space source](https://github.com/redhat1032/kevbrief-space)
+- [Douglas Weant](https://douglasweant.com)
+- [Douglas Weant on LinkedIn](https://www.linkedin.com/in/douglas-weant)
