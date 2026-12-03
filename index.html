@@ -97,6 +97,9 @@
           <stop offset="72%" stop-color="#0c121c"/>
           <stop offset="100%" stop-color="#07090f"/>
         </radialGradient>
+        <clipPath id="planetClip">
+          <circle cx="720" cy="440" r="240"/>
+        </clipPath>
       </defs>
 
       <!-- Back of the orbit, drawn under the planet -->
@@ -106,6 +109,9 @@
       <g class="planet">
         <circle id="planetAtmosphere" class="planet-atmosphere" cx="720" cy="440" r="247"/>
         <circle id="planetDisk" cx="720" cy="440" r="240" fill="url(#planetFill)"/>
+        <g id="planetSurface" clip-path="url(#planetClip)">
+          <path id="planetGrid" class="planet-grid"/>
+        </g>
         <path id="planetLimb" class="planet-limb"/>
       </g>
 
