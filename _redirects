@@ -5,10 +5,10 @@
 /opaque-clarity                     /opaque-clarity.html              200
 /writing/kevbrief-space             /writing/kevbrief-space.html      200
 
-# Collapse duplicate .html URLs onto the pretty form
-/index.html                         /                                 301
-/about.html                         /about                            301
-/capabilities.html                  /capabilities                     301
-/research.html                      /research                         301
-/opaque-clarity.html                /opaque-clarity                   301
-/writing/kevbrief-space.html        /writing/kevbrief-space           301
+# Force-collapse .html URLs onto the pretty form (files would otherwise shadow these)
+/index.html                         /                                 301!
+/about.html                         /about                            301!
+/capabilities.html                  /capabilities                     301!
+/research.html                      /research                         301!
+/opaque-clarity.html                /opaque-clarity                   301!
+/writing/kevbrief-space.html        /writing/kevbrief-space           301!
