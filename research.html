@@ -107,57 +107,11 @@
     </div>
     <div class="block-body">
       <h2>kevbrief-space</h2>
-      <p>kevbrief-space is an open-source prototype that prioritizes vulnerabilities by evidence of real-world exploitation. See the <a href="/writing/kevbrief-space">write-up</a> for details.</p>
-      <div class="tag-row"><span class="tag hot">Prototype</span><span class="tag">Open source</span><span class="tag">Not hosted</span></div>
-      <div class="checklist">
-        <p class="checklist-label">How it works today</p>
-        <ul>
-          <li>Reads an inventory of software names and versions (YAML or CSV)</li>
-          <li>Tags results with a first SPARTA mapping and produces a short brief</li>
-        </ul>
-      </div>
-      <div class="note"><p><strong>Stage:</strong> prototype, not a product. It is not hosted publicly. The published sample run uses open-source software at pinned versions, not any operator’s network. <a href="/writing/kevbrief-space">Read the write-up</a> or see the <a href="https://github.com/redhat1032/kevbrief-space" target="_blank" rel="noopener noreferrer">source on GitHub ↗</a>.</p></div>
+      <p>See the <a href="/writing/kevbrief-space">write-up on kevbrief-space</a>, a prototype, for the current work.</p>
+      <div class="tag-row"><span class="tag hot">Prototype</span></div>
     </div>
   </div>
 
-  <div class="block">
-    <div class="block-meta">
-      <div class="block-number">02</div>
-      <p class="block-kicker">Research direction<br/><br/>SPARTA mapping</p>
-    </div>
-    <div class="block-body">
-      <h2>Connecting bugs to attack techniques.</h2>
-      <p>The Aerospace Corporation’s SPARTA framework describes attack techniques against space systems. kevbrief-space tags vulnerabilities with SPARTA techniques through a crosswalk from weakness classes (CWE) to SPARTA.</p>
-      <div class="note"><p><strong>Known limit:</strong> the current crosswalk is a version 0, hand-curated mapping. It is not an official SPARTA mapping.</p></div>
-      <div class="checklist">
-        <p class="checklist-label">Open questions</p>
-        <ul>
-          <li>How reliably do weakness classes map to SPARTA techniques?</li>
-          <li>What does an operator need to see to act on a mapping?</li>
-          <li>How should the crosswalk be validated and by whom?</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="block-meta">
-      <div class="block-number">03</div>
-      <p class="block-kicker">Research direction<br/><br/>Prioritization</p>
-    </div>
-    <div class="block-body">
-      <h2>Evidence beyond severity scores.</h2>
-      <p>A severity score rates a bug in the abstract. It does not know what a component does in a ground segment. We are exploring how evidence of exploitation and component role fit together, and where that ranking is wrong.</p>
-      <div class="checklist">
-        <p class="checklist-label">Questions we are exploring</p>
-        <ul>
-          <li>Does command-path context change which fixes come first in practice?</li>
-          <li>Where do public advisory sources disagree or leave gaps for ground-segment software?</li>
-          <li>How should inventory flags be set and kept current by small teams?</li>
-        </ul>
-      </div>
-    </div>
-  </div>
 </main>
 <footer class="site-footer">
   <span>© 2026 WeanTech LLC</span>
