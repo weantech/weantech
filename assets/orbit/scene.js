@@ -4,23 +4,30 @@
   var CX = 720;
   var CY = 440;
   var R = 240;
-  var RO = 480;
-  var INC = (40 * Math.PI) / 180;
+
+  // Time-lapse: one sidereal day (23h 56m 4s = 86164 s) is drawn in
+  // EARTH_PERIOD seconds (90 s), a factor of 86164/90 ≈ 957.4. A circular
+  // 90-minute LEO (5400 s) therefore has PERIOD = 5400 * 90 / 86164 ≈ 5.640 s,
+  // or 86164/5400 ≈ 15.96 orbits per illustrated day — the same ratio as in
+  // real time. Orbit radius follows Kepler's third law for that period
+  // (μ = 3.986004418×10^5 km³/s², Re = 6371 km): a ≈ 6653 km, so
+  // RO/R = a/Re ≈ 1.044. Inclination is a generic mid-latitude LEO, not a
+  // named vehicle or site. The 10° elevation mask is a typical ground-station
+  // cutoff. Passes are brief on screen (~0.3 s) because a ~5-minute real
+  // visibility window is compressed by the same 957× factor.
+  var SIDEREAL_DAY_S = 86164;
+  var EARTH_PERIOD = 90;
+  var REAL_LEO_PERIOD_S = 5400;
+  var RE_KM = 6371;
+  var MU_KM3 = 398600.4418;
+  var PERIOD = REAL_LEO_PERIOD_S * EARTH_PERIOD / SIDEREAL_DAY_S;
+  var RO = R * Math.cbrt(MU_KM3 * REAL_LEO_PERIOD_S * REAL_LEO_PERIOD_S / (4 * Math.PI * Math.PI)) / RE_KM;
+  var INC = (52 * Math.PI) / 180;
   var NODE = (20 * Math.PI) / 180;
+  var AXIAL_TILT = (23.4 * Math.PI) / 180;
   var ST_LAT = (-40 * Math.PI) / 180;
   var ST_LON = (12 * Math.PI) / 180;
-  var PERIOD = 36;
-  var EARTH_PERIOD = 90;
-  var AXIAL_TILT = (23.4 * Math.PI) / 180;
-  var PASS_THETA = (96 * Math.PI) / 180;
-  var PASS_WINDOW = (18 * Math.PI) / 180;
-  var START_BEFORE_PASS = 7;
-
-  var station = {
-    x: R * Math.cos(ST_LAT) * Math.sin(ST_LON),
-    y: R * Math.sin(ST_LAT),
-    z: R * Math.cos(ST_LAT) * Math.cos(ST_LON),
-  };
+  var MASK = (10 * Math.PI) / 180;
 
   var orbitBack = document.getElementById("orbitBack");
   var orbitFront = document.getElementById("orbitFront");
@@ -29,15 +36,24 @@
   var linkEl = document.getElementById("link");
   var pulsesEl = document.getElementById("pulses");
 
+  var tiltC = Math.cos(AXIAL_TILT);
+  var tiltS = Math.sin(AXIAL_TILT);
+
+  // Tilt from Earth-equatorial coordinates into the inertial view frame.
+  // The orbit lives here and does not spin with the planet.
+  function tilt(p) {
+    return { x: p.x, y: p.y * tiltC - p.z * tiltS, z: p.y * tiltS + p.z * tiltC };
+  }
+
   function satPos(theta) {
     var x = RO * Math.cos(theta);
     var y = -RO * Math.sin(theta) * Math.sin(INC);
     var z = RO * Math.sin(theta) * Math.cos(INC);
-    return {
+    return tilt({
       x: x * Math.cos(NODE) + z * Math.sin(NODE),
       y: y,
       z: -x * Math.sin(NODE) + z * Math.cos(NODE),
-    };
+    });
   }
 
   function toScreen(p) {
@@ -48,16 +64,28 @@
     return p.z < 0 && p.x * p.x + p.y * p.y < R * R;
   }
 
-  // Surface point after west-to-east spin and a modest axial tilt.
-  // Longitude increases with time so features on the near side drift east (to the right).
+  // Surface point: west-to-east spin, then the same axial tilt as the orbit frame.
   function earthPoint(lat, lon, spin) {
     var lon2 = lon + spin;
-    var x = R * Math.cos(lat) * Math.sin(lon2);
-    var y = R * Math.sin(lat);
-    var z = R * Math.cos(lat) * Math.cos(lon2);
-    var c = Math.cos(AXIAL_TILT);
-    var s = Math.sin(AXIAL_TILT);
-    return { x: x, y: y * c - z * s, z: y * s + z * c };
+    return tilt({
+      x: R * Math.cos(lat) * Math.sin(lon2),
+      y: R * Math.sin(lat),
+      z: R * Math.cos(lat) * Math.cos(lon2),
+    });
+  }
+
+  // Elevation above the station's local horizon (tangent plane).
+  function elevation(st, sat) {
+    var dx = sat.x - st.x;
+    var dy = sat.y - st.y;
+    var dz = sat.z - st.z;
+    var mag = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    var sr = Math.sqrt(st.x * st.x + st.y * st.y + st.z * st.z);
+    if (mag === 0 || sr === 0) return 0;
+    var dot = (dx * st.x + dy * st.y + dz * st.z) / (mag * sr);
+    if (dot > 1) dot = 1;
+    if (dot < -1) dot = -1;
+    return Math.asin(dot);
   }
 
   function frontPath(sample, n) {
@@ -99,17 +127,6 @@
     grid.setAttribute("d", d);
   }
 
-  function angleDiff(a, b) {
-    var d = a - b;
-    while (d > Math.PI) d -= Math.PI * 2;
-    while (d < -Math.PI) d += Math.PI * 2;
-    return d;
-  }
-
-  function inPass(theta) {
-    return Math.abs(angleDiff(theta, PASS_THETA)) <= PASS_WINDOW;
-  }
-
   function pathFromThetas(thetas) {
     var d = "";
     for (var i = 0; i < thetas.length; i++) {
@@ -133,7 +150,6 @@
       } else if (front === prevFront) {
         (front ? frontSegs : backSegs)[front ? frontSegs.length - 1 : backSegs.length - 1].push(th);
       } else {
-        // include the crossing in both so the stroke meets
         (prevFront ? frontSegs : backSegs)[(prevFront ? frontSegs : backSegs).length - 1].push(th);
         if (front) frontSegs.push([th]);
         else backSegs.push([th]);
@@ -147,7 +163,6 @@
     orbitFront.setAttribute("d", segsToPath(frontSegs));
   }
 
-
   function fitViewBox() {
     var svg = document.querySelector(".scene");
     if (!svg) return;
@@ -158,7 +173,6 @@
       svg.setAttribute("viewBox", "0 0 1440 900");
       return;
     }
-    // Taller screens: zoom in on the planet so the scene fills the viewport.
     var vbW = aspect >= 0.75 ? 1000 : 720;
     var vbH = vbW / aspect;
     var vbX = CX - vbW / 2;
@@ -176,7 +190,6 @@
     atmo.setAttribute("cx", CX);
     atmo.setAttribute("cy", CY);
     atmo.setAttribute("r", R + 7);
-    // Lit limb, upper left (from about 210° to 300° in screen space, y-down)
     var a0 = (-122 * Math.PI) / 180;
     var a1 = (-55 * Math.PI) / 180;
     var x0 = CX + R * Math.cos(a0);
@@ -187,29 +200,54 @@
   }
 
   function buildStation() {
-    var s = toScreen(station);
-    var over = toScreen(satPos(PASS_THETA));
-    var ang = (Math.atan2(over.y - s.y, over.x - s.x) * 180) / Math.PI;
     stationEl.innerHTML =
-      '<g transform="translate(' +
-      s.x.toFixed(2) +
-      " " +
-      s.y.toFixed(2) +
-      ") rotate(" +
-      ang.toFixed(2) +
-      ')">' +
       '<circle class="station-body" r="3.4" cx="0" cy="0"/>' +
       '<rect class="station-body" x="-1.5" y="-12" width="3" height="12" rx="0.6"/>' +
-      '<path class="station-dish" d="M 11 -22 Q 0 -7 -11 -22"/>' +
-      "</g>";
+      '<path class="station-dish" d="M 11 -22 Q 0 -7 -11 -22"/>';
+  }
+
+  function updateStation(st, sat, passing) {
+    var s = toScreen(st);
+    var ang;
+    if (passing) {
+      var satS = toScreen(sat);
+      ang = (Math.atan2(satS.y - s.y, satS.x - s.x) * 180) / Math.PI + 90;
+    } else {
+      ang = (Math.atan2(s.y - CY, s.x - CX) * 180) / Math.PI + 90;
+    }
+    stationEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ") rotate(" + ang.toFixed(2) + ")");
+    var hidden = occluded(st);
+    var behind = st.z < 0;
+    stationEl.classList.toggle("is-hidden", hidden);
+    stationEl.classList.toggle("is-behind", !hidden && behind);
+  }
+
+  // Best camera-facing pass (station and satellite both in front, el > mask).
+  function findPassTime() {
+    var bestT = 0;
+    var bestEl = -Math.PI;
+    var dt = 0.02;
+    for (var t = 0; t < EARTH_PERIOD; t += dt) {
+      var spin = ((t / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+      var theta = ((t / PERIOD) * Math.PI * 2) % (Math.PI * 2);
+      var sat = satPos(theta);
+      var st = earthPoint(ST_LAT, ST_LON, spin);
+      if (occluded(sat) || occluded(st)) continue;
+      var el = elevation(st, sat);
+      if (el > bestEl) {
+        bestEl = el;
+        bestT = t;
+      }
+    }
+    return bestT;
   }
 
   var pulses = [];
   var lastSpawn = -999;
   var UPLINK = 1;
   var DOWNLINK = -1;
-  var PULSE_DUR = 0.62;
-  var SPAWN_EVERY = 0.72;
+  var PULSE_DUR = 0.16;
+  var SPAWN_EVERY = 0.18;
 
   function clearPulses() {
     pulses = [];
@@ -218,7 +256,7 @@
 
   function spawnPair(time) {
     pulses.push({ t0: time, dir: DOWNLINK, dur: PULSE_DUR });
-    pulses.push({ t0: time + 0.3, dir: UPLINK, dur: PULSE_DUR });
+    pulses.push({ t0: time + 0.08, dir: UPLINK, dur: PULSE_DUR });
   }
 
   function renderPulses(time, st, sat, passing) {
@@ -237,9 +275,9 @@
       var u = (time - p.t0) / p.dur;
       if (u < 0 || u > 1) continue;
       keep.push(p);
-      var t = p.dir === UPLINK ? u : 1 - u;
-      var x = st.x + (sat.x - st.x) * t;
-      var y = st.y + (sat.y - st.y) * t;
+      var tt = p.dir === UPLINK ? u : 1 - u;
+      var x = st.x + (sat.x - st.x) * tt;
+      var y = st.y + (sat.y - st.y) * tt;
       var fade = 1 - Math.abs(u - 0.5) * 1.4;
       if (fade < 0) fade = 0;
       html +=
@@ -260,21 +298,26 @@
     var reduced = !!opts.reduced;
     var theta = ((time / PERIOD) * Math.PI * 2) % (Math.PI * 2);
     if (theta < 0) theta += Math.PI * 2;
-    var spin = reduced ? 0 : ((time / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+    var spin = ((time / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+    if (spin < 0) spin += Math.PI * 2;
     updatePlanetGrid(spin);
     var p = satPos(theta);
+    var st = earthPoint(ST_LAT, ST_LON, spin);
     var s = toScreen(p);
-    var st = toScreen(station);
-    var hidden = occluded(p);
-    var behind = p.z < 0;
-    var passing = !reduced && !hidden && inPass(theta);
+    var stS = toScreen(st);
+    var satHidden = occluded(p);
+    var stHidden = occluded(st);
+    var inView = elevation(st, p) > MASK;
+    var passing = inView && !satHidden && !stHidden;
 
-    satEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ")");
-    satEl.classList.toggle("is-hidden", hidden);
-    satEl.classList.toggle("is-behind", !hidden && behind);
+    satEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ") scale(0.6)");
+    satEl.classList.toggle("is-hidden", satHidden);
+    satEl.classList.toggle("is-behind", !satHidden && p.z < 0);
 
-    if (reduced || passing) {
-      linkEl.setAttribute("d", "M " + st.x.toFixed(2) + " " + st.y.toFixed(2) + " L " + s.x.toFixed(2) + " " + s.y.toFixed(2));
+    updateStation(st, p, passing);
+
+    if (passing) {
+      linkEl.setAttribute("d", "M " + stS.x.toFixed(2) + " " + stS.y.toFixed(2) + " L " + s.x.toFixed(2) + " " + s.y.toFixed(2));
       linkEl.classList.add("is-on");
     } else {
       linkEl.classList.remove("is-on");
@@ -283,22 +326,24 @@
     if (reduced) {
       clearPulses();
     } else {
-      renderPulses(time, st, s, passing);
+      renderPulses(time, stS, s, passing);
     }
   }
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var playing = !reduced;
   var epoch = 0;
-  var passTime = (PASS_THETA / (Math.PI * 2)) * PERIOD;
-  var startOffset = passTime - START_BEFORE_PASS;
-  if (startOffset < 0) startOffset += PERIOD;
+  var passTime = 0;
+  var startOffset = 0;
 
   fitViewBox();
   buildPlanet();
-  updatePlanetGrid(0);
   buildOrbit();
   buildStation();
+  passTime = findPassTime();
+  startOffset = passTime - 0.35;
+  if (startOffset < 0) startOffset += EARTH_PERIOD;
+  updatePlanetGrid(0);
   window.addEventListener("resize", fitViewBox);
 
   if (reduced) {
@@ -315,6 +360,7 @@
 
   window.__scene = {
     period: PERIOD,
+    earthPeriod: EARTH_PERIOD,
     passTime: passTime,
     startOffset: startOffset,
     setTime: function (t, opts) {
@@ -322,10 +368,10 @@
       opts = opts || {};
       if (opts.seedPulses) {
         pulses = [];
-        lastSpawn = t - 0.35;
-        spawnPair(t - 0.35);
+        lastSpawn = t - 0.1;
+        spawnPair(t - 0.1);
       }
-      render(t);
+      render(t, opts);
     },
     still: function (t) {
       return window.__scene.setTime(t, { seedPulses: true });

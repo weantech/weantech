@@ -202,6 +202,8 @@ html, body {
 .sat-body { fill: var(--signal); }
 .sat.is-behind { opacity: 0.38; }
 .sat.is-hidden { opacity: 0; }
+.station.is-behind { opacity: 0.38; }
+.station.is-hidden { opacity: 0; }
 
 .link {
   fill: none;
