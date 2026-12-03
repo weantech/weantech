@@ -10,6 +10,8 @@
   var ST_LAT = (-40 * Math.PI) / 180;
   var ST_LON = (12 * Math.PI) / 180;
   var PERIOD = 36;
+  var EARTH_PERIOD = 90;
+  var AXIAL_TILT = (23.4 * Math.PI) / 180;
   var PASS_THETA = (96 * Math.PI) / 180;
   var PASS_WINDOW = (18 * Math.PI) / 180;
   var START_BEFORE_PASS = 7;
@@ -44,6 +46,57 @@
 
   function occluded(p) {
     return p.z < 0 && p.x * p.x + p.y * p.y < R * R;
+  }
+
+  // Surface point after west-to-east spin and a modest axial tilt.
+  // Longitude increases with time so features on the near side drift east (to the right).
+  function earthPoint(lat, lon, spin) {
+    var lon2 = lon + spin;
+    var x = R * Math.cos(lat) * Math.sin(lon2);
+    var y = R * Math.sin(lat);
+    var z = R * Math.cos(lat) * Math.cos(lon2);
+    var c = Math.cos(AXIAL_TILT);
+    var s = Math.sin(AXIAL_TILT);
+    return { x: x, y: y * c - z * s, z: y * s + z * c };
+  }
+
+  function frontPath(sample, n) {
+    var d = "";
+    var drawing = false;
+    for (var i = 0; i <= n; i++) {
+      var p = sample(i, n);
+      if (p.z < 0) {
+        drawing = false;
+        continue;
+      }
+      var s = toScreen(p);
+      d += (drawing ? "L" : "M") + s.x.toFixed(1) + " " + s.y.toFixed(1);
+      drawing = true;
+    }
+    return d;
+  }
+
+  function updatePlanetGrid(spin) {
+    var grid = document.getElementById("planetGrid");
+    if (!grid) return;
+    var d = "";
+    var meridians = 12;
+    var meridiansN = 32;
+    for (var m = 0; m < meridians; m++) {
+      var lon = (m * Math.PI * 2) / meridians;
+      d += frontPath(function (i, n) {
+        return earthPoint(-Math.PI / 2 + (i / n) * Math.PI, lon, spin);
+      }, meridiansN);
+    }
+    var parallels = [-Math.PI / 3, -Math.PI / 6, 0, Math.PI / 6, Math.PI / 3];
+    var parallelsN = 48;
+    for (var k = 0; k < parallels.length; k++) {
+      var lat = parallels[k];
+      d += frontPath(function (i, n) {
+        return earthPoint(lat, (i / n) * Math.PI * 2, spin);
+      }, parallelsN);
+    }
+    grid.setAttribute("d", d);
   }
 
   function angleDiff(a, b) {
@@ -207,6 +260,8 @@
     var reduced = !!opts.reduced;
     var theta = ((time / PERIOD) * Math.PI * 2) % (Math.PI * 2);
     if (theta < 0) theta += Math.PI * 2;
+    var spin = reduced ? 0 : ((time / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+    updatePlanetGrid(spin);
     var p = satPos(theta);
     var s = toScreen(p);
     var st = toScreen(station);
@@ -241,6 +296,7 @@
 
   fitViewBox();
   buildPlanet();
+  updatePlanetGrid(0);
   buildOrbit();
   buildStation();
   window.addEventListener("resize", fitViewBox);
