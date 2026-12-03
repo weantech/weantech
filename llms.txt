@@ -1,9 +1,5 @@
 # WeanTech
 
-> WeanTech LLC is moving into satellite security, with a focus on ground-segment cybersecurity.
-
-WeanTech LLC is run by Douglas Weant. He served as a Navy Master-at-Arms and NCOIC of Combat Arms Training and Maintenance for an Air Force Reserve air wing, and he holds a B.S. and an M.S. in Cybersecurity and Information Assurance from Western Governors University (WGU). Contact: douglas@weantech.com.
-
 The company homepage headline is "Ground segment security. Coming into view."
 
 ## Pages
