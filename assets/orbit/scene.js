@@ -108,7 +108,7 @@
     var grid = document.getElementById("planetGrid");
     if (!grid) return;
     var d = "";
-    var meridians = 12;
+    var meridians = 6;
     var meridiansN = 32;
     for (var m = 0; m < meridians; m++) {
       var lon = (m * Math.PI * 2) / meridians;
@@ -200,22 +200,12 @@
   }
 
   function buildStation() {
-    stationEl.innerHTML =
-      '<circle class="station-body" r="3.4" cx="0" cy="0"/>' +
-      '<rect class="station-body" x="-1.5" y="-12" width="3" height="12" rx="0.6"/>' +
-      '<path class="station-dish" d="M 11 -22 Q 0 -7 -11 -22"/>';
+    stationEl.innerHTML = '<circle class="station-body" r="5.2" cx="0" cy="0"/>';
   }
 
-  function updateStation(st, sat, passing) {
+  function updateStation(st) {
     var s = toScreen(st);
-    var ang;
-    if (passing) {
-      var satS = toScreen(sat);
-      ang = (Math.atan2(satS.y - s.y, satS.x - s.x) * 180) / Math.PI + 90;
-    } else {
-      ang = (Math.atan2(s.y - CY, s.x - CX) * 180) / Math.PI + 90;
-    }
-    stationEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ") rotate(" + ang.toFixed(2) + ")");
+    stationEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ")");
     var hidden = occluded(st);
     var behind = st.z < 0;
     stationEl.classList.toggle("is-hidden", hidden);
@@ -310,11 +300,11 @@
     var inView = elevation(st, p) > MASK;
     var passing = inView && !satHidden && !stHidden;
 
-    satEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ") scale(0.6)");
+    satEl.setAttribute("transform", "translate(" + s.x.toFixed(2) + " " + s.y.toFixed(2) + ")");
     satEl.classList.toggle("is-hidden", satHidden);
     satEl.classList.toggle("is-behind", !satHidden && p.z < 0);
 
-    updateStation(st, p, passing);
+    updateStation(st);
 
     if (passing) {
       linkEl.setAttribute("d", "M " + stS.x.toFixed(2) + " " + stS.y.toFixed(2) + " L " + s.x.toFixed(2) + " " + s.y.toFixed(2));
