@@ -193,6 +193,14 @@ html, body {
 
 .landmasses path { fill: #53664f; stroke: #849276; stroke-width: 1.2; opacity: 0.78; stroke-linejoin: round; }
 
+.sat-wing { fill: #142033; stroke: #66809f; stroke-width: 1.5; }
+.sat-cells { fill: none; stroke: #66809f; stroke-width: 1; opacity: .9; }
+.sat-bus { fill: var(--signal); stroke: #ecd08e; stroke-width: 1.2; }
+.sat-detail { fill: none; stroke: #775d30; stroke-width: 1.2; }
+.sat-antenna { fill: none; stroke: #e1c17a; stroke-width: 1.8; stroke-linecap: round; }
+.station-mast, .station-dish, .station-feed { fill: none; stroke: var(--signal); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.station-feedpoint, .station-pad { fill: var(--signal); stroke: #f1d89e; stroke-width: 1; }
+.station-dish-aim { transform-box: fill-box; transform-origin: 0px 0px; }
 .station-body { fill: var(--signal); }
 
 .sat-body { fill: var(--signal); }
