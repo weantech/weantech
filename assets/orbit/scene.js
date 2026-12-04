@@ -247,7 +247,7 @@
     var bestT = 0;
     var bestEl = -Math.PI;
     var dt = 0.02;
-    for (var t = 0; t < EARTH_PERIOD; t += dt) {
+    for (var t = 0; t < PERIOD; t += dt) {
       var spin = 0;
       var theta = ((t / PERIOD) * Math.PI * 2) % (Math.PI * 2);
       var sat = satPos(theta);
