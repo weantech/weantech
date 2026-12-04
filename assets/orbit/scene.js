@@ -199,7 +199,7 @@
   }
 
   function buildStation() {
-    stationEl.innerHTML = '<circle class="station-body" r="5.2" cx="0" cy="0"/>';
+    stationEl.setAttribute("aria-label", "Tracking ground station");
   }
 
   function updateStation(st) {
