@@ -327,7 +327,8 @@
     if (theta < 0) theta += Math.PI * 2;
     var spin = ((time / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
     if (spin < 0) spin += Math.PI * 2;
-    updatePlanetGrid(spin);\n    updateLandmasses(spin);
+    updatePlanetGrid(spin);
+    updateLandmasses(spin);
     var p = satPos(theta);
     var st = earthPoint(ST_LAT, ST_LON, spin);
     var s = toScreen(p);
