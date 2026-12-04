@@ -191,7 +191,9 @@ html, body {
   stroke-linejoin: round;
 }
 
-.landmasses path { fill: #53664f; stroke: #849276; stroke-width: 1.2; opacity: 0.78; stroke-linejoin: round; }\n\n.station-body { fill: var(--signal); }
+.landmasses path { fill: #53664f; stroke: #849276; stroke-width: 1.2; opacity: 0.78; stroke-linejoin: round; }
+
+.station-body { fill: var(--signal); }
 
 .sat-body { fill: var(--signal); }
 .sat.is-behind { opacity: 0.38; }
