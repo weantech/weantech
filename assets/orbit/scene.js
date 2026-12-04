@@ -5,28 +5,21 @@
   var CY = 440;
   var R = 240;
 
-  // Time-lapse: one sidereal day (23h 56m 4s = 86164 s) is drawn in
-  // EARTH_PERIOD seconds (90 s), a factor of 86164/90 ≈ 957.4. A circular
-  // 90-minute LEO (5400 s) therefore has PERIOD = 5400 * 90 / 86164 ≈ 5.640 s,
-  // or 86164/5400 ≈ 15.96 orbits per illustrated day — the same ratio as in
-  // real time. Orbit radius follows Kepler's third law for that period
-  // (μ = 3.986004418×10^5 km³/s², Re = 6371 km): a ≈ 6653 km, so
-  // RO/R = a/Re ≈ 1.044. Inclination is a generic mid-latitude LEO, not a
-  // named vehicle or site. The 10° elevation mask is a typical ground-station
-  // cutoff. Passes are brief on screen (~0.3 s) because a ~5-minute real
-  // visibility window is compressed by the same 957× factor.
-  var SIDEREAL_DAY_S = 86164;
-  var EARTH_PERIOD = 90;
+  // The globe stays fixed while a representative 90-minute LEO completes
+  // one illustrative orbit in about 5.64 seconds. Orbit radius follows
+  // Kepler's third law (μ = 3.986004418×10^5 km³/s², Re = 6371 km):
+  // a ≈ 6653 km, so RO/R ≈ 1.044. Inclination is generic, not a named
+  // vehicle or site. A 10° elevation mask marks visibility.
   var REAL_LEO_PERIOD_S = 5400;
   var RE_KM = 6371;
   var MU_KM3 = 398600.4418;
-  var PERIOD = REAL_LEO_PERIOD_S * EARTH_PERIOD / SIDEREAL_DAY_S;
+  var PERIOD = 5.64;
   var RO = R * Math.cbrt(MU_KM3 * REAL_LEO_PERIOD_S * REAL_LEO_PERIOD_S / (4 * Math.PI * Math.PI)) / RE_KM;
   var INC = (52 * Math.PI) / 180;
   var NODE = (20 * Math.PI) / 180;
   var AXIAL_TILT = (23.4 * Math.PI) / 180;
-  var ST_LAT = (-26 * Math.PI) / 180;
-  var ST_LON = (28 * Math.PI) / 180;
+  var ST_LAT = (-22 * Math.PI) / 180;
+  var ST_LON = (24 * Math.PI) / 180;
   var MASK = (10 * Math.PI) / 180;
 
   var orbitBack = document.getElementById("orbitBack");
@@ -255,10 +248,10 @@
     var bestEl = -Math.PI;
     var dt = 0.02;
     for (var t = 0; t < EARTH_PERIOD; t += dt) {
-      var spin = ((t / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
+      var spin = 0;
       var theta = ((t / PERIOD) * Math.PI * 2) % (Math.PI * 2);
       var sat = satPos(theta);
-      var st = earthPoint(ST_LAT, ST_LON, spin);
+      var st = earthPoint(ST_LAT, ST_LON, 0);
       if (occluded(sat) || occluded(st)) continue;
       var el = elevation(st, sat);
       if (el > bestEl) {
@@ -325,8 +318,7 @@
     var reduced = !!opts.reduced;
     var theta = ((time / PERIOD) * Math.PI * 2) % (Math.PI * 2);
     if (theta < 0) theta += Math.PI * 2;
-    var spin = ((time / EARTH_PERIOD) * Math.PI * 2) % (Math.PI * 2);
-    if (spin < 0) spin += Math.PI * 2;
+    var spin = 0;
     updatePlanetGrid(spin);
     updateLandmasses(spin);
     var p = satPos(theta);
@@ -388,7 +380,7 @@
 
   window.__scene = {
     period: PERIOD,
-    earthPeriod: EARTH_PERIOD,
+    earthPeriod: null,
     passTime: passTime,
     startOffset: startOffset,
     setTime: function (t, opts) {
