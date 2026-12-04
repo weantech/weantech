@@ -111,13 +111,24 @@
         <circle id="planetDisk" cx="720" cy="440" r="240" fill="url(#planetFill)"/>
         <g id="planetSurface" clip-path="url(#planetClip)">
           <path id="planetGrid" class="planet-grid"/>
-          <g id="landmasses" class="landmasses" aria-hidden="true"/>
+          <g id="landmasses" class="landmasses" transform="translate(720 440) scale(2.18) translate(-200 -200)" aria-hidden="true">
+            <path d="M180 145L185 136L192 131L201 132L206 137L215 135L220 140L215 147L205 148L199 154L190 152L185 157L179 153Z"/>
+            <path d="M210 130L219 124L232 122L242 125L251 124L263 130L276 137L281 145L272 151L261 149L252 155L243 153L237 160L228 157L222 151L214 149L208 142Z"/>
+            <path d="M190 160L198 153L210 151L222 156L230 165L226 177L221 186L219 201L212 217L205 232L198 224L194 211L190 198L185 187L186 174Z"/>
+            <path d="M274 209L282 205L290 208L294 215L291 222L283 224L276 219Z"/>
+          </g>
         </g>
         <path id="planetLimb" class="planet-limb"/>
       </g>
 
-      <g id="station" class="station">
-        <!-- Filled in JS so the dish can face the pass -->
+      <g id="station" class="station" aria-label="Tracking ground station">
+        <path class="station-mast" d="M0 0V-18M-14 -18H14M-9 -18L0 -23L9 -18"/>
+        <g id="stationDish" class="station-dish-aim">
+          <path class="station-dish" d="M-12 -20Q0 -3 12 -20"/>
+          <path class="station-feed" d="M0 -12L0 -20"/>
+          <circle class="station-feedpoint" cx="0" cy="-20" r="2"/>
+        </g>
+        <circle class="station-pad" cx="0" cy="0" r="5"/>
       </g>
 
       <path id="orbitFront" class="orbit-front"/>
@@ -126,10 +137,14 @@
 
       <g id="pulses"></g>
 
-      <g id="sat" class="sat">
-        <rect class="sat-body" x="-16" y="-4.4" width="12" height="8.8"/>
-        <rect class="sat-body" x="-4.8" y="-6.8" width="9.6" height="13.6" rx="1.6"/>
-        <rect class="sat-body" x="4" y="-4.4" width="12" height="8.8"/>
+      <g id="sat" class="sat" aria-label="Small satellite">
+        <rect class="sat-wing" x="-52" y="-14" width="28" height="28" rx="1"/>
+        <path class="sat-cells" d="M-45 -14V14M-38 -14V14M-31 -14V14M-52 0H-24"/>
+        <rect class="sat-bus" x="-23" y="-18" width="46" height="36" rx="4"/>
+        <path class="sat-detail" d="M-14 -9H14M-14 0H10M-10 9H10"/>
+        <path class="sat-antenna" d="M8 -18L20 -32M17 -32Q31 -28 27 -14"/>
+        <rect class="sat-wing" x="24" y="-14" width="28" height="28" rx="1"/>
+        <path class="sat-cells" d="M31 -14V14M38 -14V14M45 -14V14M24 0H52"/>
       </g>
     </svg>
 
@@ -138,6 +153,6 @@
       <span>© 2026 WeanTech LLC</span>
     </footer>
   </div>
-  <script src="/assets/orbit/scene.js?v=c0948640"></script>
+  <script src="/assets/orbit/scene.js?v=f46f790f"></script>
 </body>
 </html>
