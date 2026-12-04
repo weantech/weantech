@@ -18,14 +18,15 @@
   var INC = (52 * Math.PI) / 180;
   var NODE = (20 * Math.PI) / 180;
   var AXIAL_TILT = (23.4 * Math.PI) / 180;
-  var ST_LAT = (-22 * Math.PI) / 180;
-  var ST_LON = (24 * Math.PI) / 180;
+  var ST_X = 11;
+  var ST_Y = 10;
   var MASK = (10 * Math.PI) / 180;
 
   var orbitBack = document.getElementById("orbitBack");
   var orbitFront = document.getElementById("orbitFront");
   var satEl = document.getElementById("sat");
   var stationEl = document.getElementById("station");
+  var stationDish = document.getElementById("stationDish");
   var linkEl = document.getElementById("link");
   var landEl = document.getElementById("landmasses");
   var pulsesEl = document.getElementById("pulses");
@@ -52,6 +53,10 @@
 
   function toScreen(p) {
     return { x: CX + p.x, y: CY - p.y, z: p.z };
+  }
+
+  function stationPos() {
+    return { x: ST_X, y: ST_Y, z: Math.sqrt(R * R - ST_X * ST_X - ST_Y * ST_Y) };
   }
 
   function occluded(p) {
@@ -96,42 +101,6 @@
       drawing = true;
     }
     return d;
-  }
-
-  function updateLandmasses(spin) {
-    if (!landEl) return;
-    var continents = [
-      [[72,-165],[68,-140],[60,-130],[55,-125],[50,-128],[48,-123],[42,-124],[38,-118],[32,-117],[28,-110],[23,-105],[18,-100],[15,-92],[20,-88],[18,-85],[15,-83],[10,-84],[8,-78],[9,-75],[12,-72],[8,-66],[10,-60],[7,-58],[5,-52],[12,-48],[18,-62],[25,-80],[30,-82],[25,-97],[30,-105],[35,-115],[45,-123],[55,-130],[62,-145]],
-      [[12,-72],[8,-75],[2,-78],[-5,-80],[-12,-78],[-20,-75],[-28,-72],[-38,-70],[-52,-68],[-55,-62],[-48,-53],[-38,-50],[-28,-48],[-18,-44],[-8,-40],[0,-48],[5,-55],[8,-65]],
-      [[72,-10],[70,25],[68,45],[62,60],[58,70],[55,85],[52,95],[50,110],[45,125],[40,135],[35,140],[30,130],[25,120],[20,110],[15,105],[10,100],[5,105],[0,110],[-5,115],[-8,130],[-5,140],[2,145],[8,140],[15,125],[20,115],[25,105],[30,95],[35,85],[40,75],[45,65],[50,55],[55,45],[60,35],[65,25],[70,15]],
-      [[37,-10],[35,-5],[36,5],[33,12],[30,20],[25,32],[20,38],[12,44],[5,42],[-2,40],[-10,40],[-18,36],[-25,33],[-34,28],[-35,18],[-30,12],[-20,10],[-10,12],[0,10],[8,5],[15,-5],[25,-10],[32,-8]],
-      [[60,-8],[58,-5],[55,-3],[52,0],[50,5],[48,8],[45,10],[43,15],[40,18],[38,25],[42,30],[45,35],[48,40],[50,45],[55,40],[58,30],[60,20]],
-      [[-12,112],[-18,115],[-25,114],[-32,116],[-35,122],[-34,135],[-31,145],[-25,153],[-18,147],[-15,135],[-12,125]],
-      [[-40,172],[-44,170],[-46,168],[-43,174],[-40,176]]
-    ];
-    var html = "";
-    for (var p = 0; p < continents.length; p++) {
-      var poly = continents[p], points = [];
-      for (var e = 0; e < poly.length; e++) {
-        var a = poly[e], b = poly[(e + 1) % poly.length];
-        for (var j = 0; j < 5; j++) {
-          var u = j / 5;
-          points.push(earthPoint((a[0] + (b[0] - a[0]) * u) * Math.PI / 180, (a[1] + (b[1] - a[1]) * u) * Math.PI / 180, spin));
-        }
-      }
-      var run = "";
-      for (var q = 0; q <= points.length; q++) {
-        var pt = points[q % points.length];
-        if (q < points.length && pt.z >= 0) {
-          var s = toScreen(pt);
-          run += (run ? "L" : "M") + s.x.toFixed(1) + " " + s.y.toFixed(1);
-        } else if (run) {
-          html += '<path d="' + run + 'Z"/>';
-          run = "";
-        }
-      }
-    }
-    landEl.innerHTML = html;
   }
 
   function updatePlanetGrid(spin) {
@@ -251,7 +220,7 @@
       var spin = 0;
       var theta = ((t / PERIOD) * Math.PI * 2) % (Math.PI * 2);
       var sat = satPos(theta);
-      var st = earthPoint(ST_LAT, ST_LON, 0);
+      var st = stationPos();
       if (occluded(sat) || occluded(st)) continue;
       var el = elevation(st, sat);
       if (el > bestEl) {
@@ -320,7 +289,6 @@
     if (theta < 0) theta += Math.PI * 2;
     var spin = 0;
     updatePlanetGrid(spin);
-    updateLandmasses(spin);
     var p = satPos(theta);
     var st = earthPoint(ST_LAT, ST_LON, spin);
     var s = toScreen(p);
@@ -335,6 +303,7 @@
     satEl.classList.toggle("is-behind", !satHidden && p.z < 0);
 
     updateStation(st);
+    if (stationDish) stationDish.setAttribute("transform", "rotate(" + (Math.atan2(s.y - stS.y, s.x - stS.x) * 180 / Math.PI + 90).toFixed(1) + ")");
 
     if (passing) {
       linkEl.setAttribute("d", "M " + stS.x.toFixed(2) + " " + stS.y.toFixed(2) + " L " + s.x.toFixed(2) + " " + s.y.toFixed(2));
