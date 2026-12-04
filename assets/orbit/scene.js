@@ -362,7 +362,7 @@
   buildStation();
   passTime = findPassTime();
   startOffset = passTime - 0.35;
-  if (startOffset < 0) startOffset += EARTH_PERIOD;
+  if (startOffset < 0) startOffset += PERIOD;
   updatePlanetGrid(0);
   window.addEventListener("resize", fitViewBox);
 
