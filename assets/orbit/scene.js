@@ -290,7 +290,7 @@
     var spin = 0;
     updatePlanetGrid(spin);
     var p = satPos(theta);
-    var st = earthPoint(ST_LAT, ST_LON, spin);
+    var st = stationPos();
     var s = toScreen(p);
     var stS = toScreen(st);
     var satHidden = occluded(p);
