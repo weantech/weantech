@@ -1,0 +1,46 @@
+:root {
+  --void: #101719;
+  --line: #344143;
+  --signal: #72c9bd;
+  --ivory: #edf3f0;
+  --mist: #b4c4c1;
+}
+html, body { height: auto; overflow: visible; }
+body { max-width: 1440px; margin: auto; padding: 0 clamp(20px, 5vw, 80px); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--signal); }
+a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.mast, footer, nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.mast, footer { padding: 22px 0; font: .83rem var(--font-mono); }
+.mast img { display: block; width: clamp(110px, 13vw, 160px); height: auto; }
+nav a { padding: 8px 0; text-decoration: none; }
+.hero, .research, .paper, footer { border-top: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3vw; padding: clamp(40px, 6vw, 90px) 0; }
+.label, figcaption { font: .76rem/1.5 var(--font-mono); color: var(--signal); letter-spacing: .08em; text-transform: uppercase; }
+h1, h2, dt { font-weight: 500; }
+h1 { margin: .25em 0; font-size: clamp(2.65rem, 5.5vw, 5.1rem); line-height: 1.02; letter-spacing: -.055em; }
+.intro, dd, .paper > p:last-child { max-width: 51ch; color: var(--mist); line-height: 1.55; }
+figure { margin: 0; border: 1px solid var(--line); background-color: #162022; background-image: linear-gradient(#34414355 1px, transparent 1px), linear-gradient(90deg,#34414355 1px,transparent 1px); background-size: 32px 32px; }
+.scene { position: static; width: 100%; height: auto; aspect-ratio: 1.6; }
+figcaption { padding: 10px 14px; background: var(--void); border-top: 1px solid var(--line); text-transform: none; }
+.research { display: grid; grid-template-columns: 1fr 2.6fr; gap: 3vw; padding: 44px 0; }
+h2 { margin: 0; font-size: clamp(1.75rem,3vw,2.75rem); line-height: 1.15; letter-spacing: -.035em; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 4vw; margin: 0; }
+dt { border-top: 2px solid var(--signal); padding-top: 12px; font-size: 1.3rem; }
+dd { margin: 7px 0 0; }
+.paper { padding: 32px 0 48px; }
+.paper h2 { max-width: 29ch; }
+.paper h2 a { text-decoration-thickness: 1px; }
+.paper h2 span { color: var(--signal); }
+footer { color: var(--mist); flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .hero, .research { grid-template-columns: 1fr; gap: 24px; }
+  .mast, nav { gap: 14px; }
+  .mast { font-size: .75rem; }
+}
+@media (max-width: 520px) {
+  dl { grid-template-columns: 1fr; }
+}
+
+.sat-wing { fill: var(--line); stroke: var(--mist); stroke-width: 2; }
+.sat-cells, .sat-antenna { stroke: var(--signal); }

@@ -1,6 +1,6 @@
 # WeanTech
 
-The company homepage headline is "Ground segment security. Coming into view."
+The company homepage headline is "Engineering resilience into intelligent systems."
 
 ## Pages
 

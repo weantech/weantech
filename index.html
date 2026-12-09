@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WeanTech | Ground segment security</title>
-  <meta name="description" content="Ground segment security. Coming into view.">
-  <meta name="theme-color" content="#07090F">
+  <title>WeanTech | Independent research and development</title>
+  <meta name="description" content="Independent research into autonomous systems, adaptive defense, space systems, and applied intelligence.">
+  <meta name="theme-color" content="#101719">
   <link rel="canonical" href="https://weantech.com/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/orbit/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/orbit/apple-touch-icon.png">
   <meta property="og:site_name" content="WeanTech">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="WeanTech | Ground segment security">
-  <meta property="og:description" content="Ground segment security. Coming into view.">
+  <meta property="og:title" content="WeanTech | Independent research and development">
+  <meta property="og:description" content="Independent research into autonomous systems, adaptive defense, space systems, and applied intelligence.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://weantech.com/">
   <meta property="og:image" content="https://weantech.com/assets/orbit/og-image.png">
@@ -21,13 +21,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WeanTech: a satellite on orbit above a ground station.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WeanTech | Ground segment security">
-  <meta name="twitter:description" content="Ground segment security. Coming into view.">
+  <meta name="twitter:title" content="WeanTech | Independent research and development">
+  <meta name="twitter:description" content="Independent research into autonomous systems, adaptive defense, space systems, and applied intelligence.">
   <meta name="twitter:image" content="https://weantech.com/assets/orbit/og-image.png">
   <meta name="twitter:image:alt" content="WeanTech: a satellite on orbit above a ground station.">
-  <link rel="preload" href="/assets/orbit/fonts/SourceSerif4-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/orbit/fonts/IBMPlexSans-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/orbit/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/orbit/styles.css?v=r4">
+  <link rel="stylesheet" href="/assets/orbit/lab.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,7 +71,7 @@
         "@type": "WebPage",
         "@id": "https://weantech.com/#webpage",
         "url": "https://weantech.com/",
-        "name": "WeanTech | Ground segment security",
+        "name": "WeanTech | Independent research and development",
         "isPartOf": { "@id": "https://weantech.com/#website" },
         "about": { "@id": "https://weantech.com/#organization" },
         "primaryImageOfPage": "https://weantech.com/assets/orbit/og-image.png"
@@ -80,15 +81,18 @@
   </script>
 </head>
 <body>
-  <div class="stage">
-    <header class="brand">
-      <a href="https://weantech.com/" aria-label="WeanTech">
-        <img src="/assets/orbit/brand/logo-lockup-dark.svg" width="200" height="50" alt="WeanTech">
-      </a>
-      <h1 class="line">Ground segment security. Coming into view.</h1>
-      <p class="writing"><a href="/writing/kevbrief-space">Writing: Your patch list does not know which box sends the command</a></p>
-    </header>
-
+  <header class="mast">
+    <a href="https://weantech.com/"><img src="/assets/orbit/brand/logo-lockup-dark.svg" width="160" height="40" alt="WeanTech"></a>
+    <nav aria-label="Primary"><a href="#research">Research</a><a href="#writing">Writing</a><a href="/about">About</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="label">Independent R&amp;D lab</p>
+        <h1 id="headline">Engineering resilience into intelligent systems.</h1>
+        <p class="intro">How do systems behave when signals fade, components fail, or decisions depend on incomplete information?</p>
+      </div>
+      <figure>
     <svg class="scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small satellite on an orbit around a dark planet, with a ground station on the surface.">
       <defs>
         <radialGradient id="planetFill" cx="36%" cy="30%" r="72%">
@@ -148,11 +152,25 @@
       </g>
     </svg>
 
-    <footer class="site-footer">
-      <a href="mailto:douglas@weantech.com">douglas@weantech.com</a>
-      <span>© 2026 WeanTech LLC</span>
-    </footer>
-  </div>
-  <script src="/assets/orbit/scene.js?v=f334ba77"></script>
+        <figcaption>Satellite orbit and ground station</figcaption>
+      </figure>
+    </section>
+    <section class="research" id="research" aria-labelledby="areas">
+      <h2 id="areas">Research areas</h2>
+      <dl>
+        <div><dt>Autonomous Systems</dt><dd>Exploring how robots sense uncertainty and when they should hand control back to a person.</dd></div>
+        <div><dt>Adaptive Defense</dt><dd>Studying which vulnerabilities matter most when operators have limited time to act.</dd></div>
+        <div><dt>Space Systems</dt><dd>Examining how ground software, command authority, and mission context shape spacecraft security.</dd></div>
+        <div><dt>Applied Intelligence</dt><dd>Exploring how models can help people interpret evidence while keeping uncertainty visible.</dd></div>
+      </dl>
+    </section>
+    <section id="writing" class="paper" aria-labelledby="article-title">
+      <p class="label">Published writing <span> / </span><time datetime="2026-12-02">02 Dec 2026</time></p>
+      <h2 id="article-title"><a href="/writing/kevbrief-space">Your patch list does not know which box sends the command <span aria-hidden="true">↗</span></a></h2>
+      <p>Douglas Weant examines how the ability to issue spacecraft commands changes the order in which ground systems should be patched.</p>
+    </section>
+  </main>
+  <footer><a href="mailto:douglas@weantech.com">douglas@weantech.com</a><span>© 2026 WeanTech LLC</span></footer>
+  <script src="/assets/orbit/scene.js?v=8a2b62e7"></script>
 </body>
 </html>

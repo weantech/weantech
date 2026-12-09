@@ -1,5 +1,5 @@
 // weantech.com — shared behavior: mobile nav, reveal on scroll, mesh drift
-// Mesh tinted brass to match the WeanTech accent.
+// Mesh tinted teal to match the WeanTech accent.
 (function(){
   "use strict";
 
@@ -32,7 +32,7 @@
     reveal.forEach(function(el){ io.observe(el); });
   }
 
-  // ── Mesh network drift (brass) ──
+  // ── Mesh network drift (teal) ──
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var c = document.getElementById('mesh');
   if (!c) return;
@@ -96,7 +96,7 @@
         var d2 = dx * dx + dy * dy;
         if (d2 < LINK * LINK) {
           var alpha = (1 - Math.sqrt(d2) / LINK) * .13;
-          ctx.strokeStyle = 'rgba(200,169,110,' + alpha.toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(114,201,189,' + alpha.toFixed(3) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -112,7 +112,7 @@
       if (pk.t >= 1) { pk.b.pulse = 1; packets.splice(k, 1); continue; }
       var x = pk.a.x + (pk.b.x - pk.a.x) * pk.t;
       var y = pk.a.y + (pk.b.y - pk.a.y) * pk.t;
-      ctx.fillStyle = 'rgba(200,169,110,.75)';
+      ctx.fillStyle = 'rgba(114,201,189,.75)';
       ctx.beginPath();
       ctx.arc(x, y, 2, 0, 6.3);
       ctx.fill();
@@ -121,7 +121,7 @@
     for (i = 0; i < nodes.length; i++) {
       p = nodes[i];
       var glow = p.pulse > 0 ? p.pulse : 0;
-      ctx.fillStyle = 'rgba(200,169,110,' + (.32 + glow * .6).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(114,201,189,' + (.32 + glow * .6).toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r + glow * 2.2, 0, 6.3);
       ctx.fill();
