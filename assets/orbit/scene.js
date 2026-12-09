@@ -165,8 +165,8 @@
   function fitViewBox() {
     var svg = document.querySelector(".scene");
     if (!svg) return;
-    var w = window.innerWidth || 1440;
-    var h = window.innerHeight || 900;
+    var w = svg.clientWidth || 1440;
+    var h = svg.clientHeight || 900;
     var aspect = w / h;
     if (aspect >= 1.25) {
       svg.setAttribute("viewBox", "0 0 1440 900");
@@ -290,7 +290,7 @@
     var spin = 0;
     updatePlanetGrid(spin);
     var p = satPos(theta);
-    var st = earthPoint(ST_LAT, ST_LON, spin);
+    var st = stationPos();
     var s = toScreen(p);
     var stS = toScreen(st);
     var satHidden = occluded(p);
