@@ -1,10 +1,14 @@
+# Narrower rules detach Cache-Control first. Cloudflare Pages joins
+# duplicate Cache-Control values from every matching rule.
 /assets/*
   Cache-Control: public, max-age=604800
 
 /assets/orbit/*
+  ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
 
 /assets/orbit/fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /favicon.ico
