@@ -1,16 +1,14 @@
-# Pretty URLs
-/about                              /about.html                       200
-/capabilities                       /capabilities.html                200
-/research                           /research.html                    200
-/opaque-clarity                     /opaque-clarity.html              200
+# Cloudflare Pages serves /about from about.html on its own.
+# A 200 rewrite back to the .html file loops against that clean-URL redirect.
 
 # Retired write-up
 /writing/kevbrief-space             /research                         301
-/writing/kevbrief-space.html        /research                         301!
+/writing/kevbrief-space.html        /research                         301
 
-# Force-collapse .html URLs onto the pretty form (files would otherwise shadow these)
-/index.html                         /                                 301!
-/about.html                         /about                            301!
-/capabilities.html                  /capabilities                     301!
-/research.html                      /research                         301!
-/opaque-clarity.html                /opaque-clarity                   301!
+# Collapse .html URLs onto the pretty form.
+# Cloudflare Pages follows these even when the static file exists.
+/index.html                         /                                 301
+/about.html                         /about                            301
+/capabilities.html                  /capabilities                     301
+/research.html                      /research                         301
+/opaque-clarity.html                /opaque-clarity                   301
